@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeshRoute } from './MeshRoute.js';
+import type { KotobaComponent } from './KotobaComponent.js';
 import type { PilotEvaluation } from './PilotEvaluation.js';
+import type { RepositoryContract } from './RepositoryContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,48 @@ import type {
 
 export namespace MurakumoDeployment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'clusterId'
+    | 'cpuLimit'
     | 'createdAt'
-    | 'deploymentId'
-    | 'deploymentStatus'
-    | 'deploymentTimestamp'
+    | 'deploymentName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nodeCount'
-    | 'targetZone'
-    | 'tier'
+    | 'memoryLimit'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'replicaCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deployment: $SingleLinkAccessor<MeshRoute>;
-    readonly evaluations: PilotEvaluation.ObjectSet;
+    readonly governingContract: $SingleLinkAccessor<RepositoryContract>;
+    readonly hostedComponents: KotobaComponent.ObjectSet;
+    readonly validatingEvaluation: $SingleLinkAccessor<PilotEvaluation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClusterId'
+     */
+    readonly clusterId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CpuLimit'
+     */
+    readonly cpuLimit: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +70,9 @@ export namespace MurakumoDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentId'
+     *   display name: 'DeploymentName'
      */
-    readonly deploymentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeploymentStatus'
-     */
-    readonly deploymentStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeploymentTimestamp'
-     */
-    readonly deploymentTimestamp: $PropType['timestamp'] | undefined;
+    readonly deploymentName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +100,33 @@ export namespace MurakumoDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'NodeCount'
+     *   display name: 'MemoryLimit'
      */
-    readonly nodeCount: $PropType['integer'] | undefined;
+    readonly memoryLimit: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetZone'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetZone: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Tier'
+     *   display name: 'ProvisionedAt'
      */
-    readonly tier: $PropType['string'] | undefined;
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReplicaCount'
+     */
+    readonly replicaCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface MurakumoDeployment extends $ObjectTypeDefinition {
     strictProps: MurakumoDeployment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoDeployment';
-    description: 'A cloud deployment configuration for the hanrei system on the Murakumo infrastructure.';
+    description: 'A deployment unit provisioned via the Murakumo system for running Hanrei workloads.';
     displayName: 'Murakumo Deployment';
     icon: {
       type: 'blueprint';
@@ -155,19 +178,38 @@ export interface MurakumoDeployment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployment: $ObjectMetadata.Link<MeshRoute, false>;
-      evaluations: $ObjectMetadata.Link<PilotEvaluation, true>;
+      governingContract: $ObjectMetadata.Link<RepositoryContract, false>;
+      hostedComponents: $ObjectMetadata.Link<KotobaComponent, true>;
+      validatingEvaluation: $ObjectMetadata.Link<PilotEvaluation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClusterId'
+       */
+      clusterId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CpuLimit'
+       */
+      cpuLimit: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +219,9 @@ export interface MurakumoDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentId'
+       *   display name: 'DeploymentName'
        */
-      deploymentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeploymentStatus'
-       */
-      deploymentStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeploymentTimestamp'
-       */
-      deploymentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      deploymentName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +249,33 @@ export interface MurakumoDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeCount'
+       *   display name: 'MemoryLimit'
        */
-      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      memoryLimit: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetZone'
+       *   display name: 'OntologyVerificationState'
        */
-      targetZone: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Tier'
+       *   display name: 'ProvisionedAt'
        */
-      tier: $PropertyDef<'string', 'nullable', 'single'>;
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReplicaCount'
+       */
+      replicaCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

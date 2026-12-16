@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateMeshRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,29 +56,29 @@ export namespace activateMeshRoute {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    messageThroughput: {
+      displayName: 'MessageThroughput';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
-    routeId: {
-      displayName: 'RouteId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    scale: {
-      displayName: 'Scale';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    sourceTopic: {
-      displayName: 'SourceTopic';
+    routeTopic: {
+      displayName: 'RouteTopic';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +104,13 @@ export namespace activateMeshRoute {
   };
 
   /**
-   * Sets a mesh route to active status, enabling KSE event routing to the target component.
+   * Activates a mesh route, binding the KSE topic to the target Kotoba component and enabling message flow.
    */
   export interface Params {
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,15 +121,15 @@ export namespace activateMeshRoute {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly messageThroughput?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly routeId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scale?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceTopic: ActionParam.PrimitiveType<'string'>;
+    readonly routeTopic: ActionParam.PrimitiveType<'string'>;
 
     readonly targetComponent: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace activateMeshRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a mesh route to active status, enabling KSE event routing to the target component.
+     * Activates a mesh route, binding the KSE topic to the target Kotoba component and enabling message flow.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateMeshRoute.Params,
@@ -140,22 +156,24 @@ export namespace activateMeshRoute {
 }
 
 /**
- * Sets a mesh route to active status, enabling KSE event routing to the target component.
+ * Activates a mesh route, binding the KSE topic to the target Kotoba component and enabling message flow.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"string">} routeId
- * @param {ActionParam.PrimitiveType<"integer">} [scale]
- * @param {ActionParam.PrimitiveType<"string">} sourceTopic
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"double">} [messageThroughput]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeTopic
  * @param {ActionParam.PrimitiveType<"string">} targetComponent
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace activateMeshRoute {
 export interface activateMeshRoute extends ActionDefinition<activateMeshRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateMeshRoute';
-    description: 'Sets a mesh route to active status, enabling KSE event routing to the target component.';
+    description: 'Activates a mesh route, binding the KSE topic to the target Kotoba component and enabling message flow.';
     displayName: 'Activate Mesh Route';
     modifiedEntities: {
       MeshRoute: {

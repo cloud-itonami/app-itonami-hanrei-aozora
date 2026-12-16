@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-mesh-route": {
       "apiName": "activate-mesh-route",
-      "description": "Sets a mesh route to active status, enabling KSE event routing to the target component.",
+      "description": "Activates a mesh route, binding the KSE topic to the target Kotoba component and enabling message flow.",
       "displayName": "Activate Mesh Route",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -106,42 +124,42 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastModified": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModified",
-          "required": false,
-          "typeClasses": []
-        },
-        "routeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RouteId",
           "required": true,
           "typeClasses": []
         },
-        "scale": {
+        "messageThroughput": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "Scale",
+          "displayName": "MessageThroughput",
           "required": false,
           "typeClasses": []
         },
-        "sourceTopic": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceTopic",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeTopic": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteTopic",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "approve-pilot-evaluation": {
       "apiName": "approve-pilot-evaluation",
-      "description": "Marks a pilot evaluation as approved for promotion to production.",
+      "description": "Approves a pilot evaluation record, marking it as validated for production promotion.",
       "displayName": "Approve Pilot Evaluation",
       "operations": [
         {
@@ -187,6 +205,24 @@
         }
       ],
       "parameters": {
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -214,21 +250,12 @@
           "required": true,
           "typeClasses": []
         },
-        "evaluationId": {
+        "evaluationName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvaluationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "evaluationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluationTimestamp",
+          "displayName": "EvaluationName",
           "required": true,
           "typeClasses": []
         },
@@ -300,33 +327,42 @@
           },
           "description": "",
           "displayName": "IsApproved",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "passRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PassRate",
-          "required": false,
-          "typeClasses": []
-        },
-        "testSuiteName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TestSuiteName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "totalTests": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "successRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SuccessRate",
+          "required": false,
+          "typeClasses": []
+        },
+        "testCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalTests",
+          "displayName": "TestCount",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +390,7 @@
     },
     "enforce-repository-contract": {
       "apiName": "enforce-repository-contract",
-      "description": "Toggles enforcement of the repository contract in the CI pipeline.",
+      "description": "Applies contract enforcement rules against all governed deployments, checking dependency floors and invariants.",
       "displayName": "Enforce Repository Contract",
       "operations": [
         {
@@ -363,39 +399,21 @@
         }
       ],
       "parameters": {
-        "contractId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContractId",
-          "required": true,
-          "typeClasses": []
-        },
-        "contractScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContractScope",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "contractTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ContractTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "contractVersion": {
+        "contractName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContractVersion",
+          "displayName": "ContractName",
           "required": true,
           "typeClasses": []
         },
@@ -408,12 +426,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dependencyCount": {
+        "dependencyFloor": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DependencyCount",
+          "displayName": "DependencyFloor",
           "required": false,
           "typeClasses": []
         },
@@ -423,6 +441,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnforcedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcementEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EnforcementEnabled",
           "required": true,
           "typeClasses": []
         },
@@ -497,12 +533,21 @@
             }
           }
         },
-        "isEnforced": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsEnforced",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -523,6 +568,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "violationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ViolationCount",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.enforce-repository-contract",
@@ -530,7 +584,7 @@
     },
     "provision-murakumo-deployment": {
       "apiName": "provision-murakumo-deployment",
-      "description": "Initiates a new deployment of the hanrei system to the Murakumo cloud infrastructure.",
+      "description": "Provisions a new Murakumo deployment with specified cluster, replica count, and resource limits.",
       "displayName": "Provision Murakumo Deployment",
       "operations": [
         {
@@ -539,6 +593,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clusterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClusterId",
+          "required": true,
+          "typeClasses": []
+        },
+        "cpuLimit": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CpuLimit",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -548,30 +629,12 @@
           "required": true,
           "typeClasses": []
         },
-        "deploymentId": {
+        "deploymentName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeploymentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "deploymentStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeploymentStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "deploymentTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeploymentTimestamp",
+          "displayName": "DeploymentName",
           "required": true,
           "typeClasses": []
         },
@@ -655,30 +718,48 @@
             }
           }
         },
-        "nodeCount": {
+        "memoryLimit": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MemoryLimit",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProvisionedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "replicaCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "NodeCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetZone": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetZone",
+          "displayName": "ReplicaCount",
           "required": true,
           "typeClasses": []
         },
-        "tier": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Tier",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +787,7 @@
     },
     "register-ingestion-record": {
       "apiName": "register-ingestion-record",
-      "description": "Creates a new ingestion record when a document enters the hanrei pipeline.",
+      "description": "Registers a new ingestion record with validation digest and execution mode metadata.",
       "displayName": "Register Ingestion Record",
       "operations": [
         {
@@ -715,13 +796,13 @@
         }
       ],
       "parameters": {
-        "corpusCategory": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CorpusCategory",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,39 +894,48 @@
             }
           }
         },
-        "ingestionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IngestionStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "ingestionTimestamp": {
+        "ingestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestionTimestamp",
+          "displayName": "IngestedAt",
           "required": true,
           "typeClasses": []
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceDocumentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceDocumentId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecordCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceTopic": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceTopic",
           "required": true,
           "typeClasses": []
         },
@@ -866,15 +956,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WordCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-ingestion-record",
@@ -882,7 +963,7 @@
     },
     "register-kotoba-component": {
       "apiName": "register-kotoba-component",
-      "description": "Registers a new Kotoba S-form component in the hanrei application manifest.",
+      "description": "Registers a new Kotoba S-form component with source path, scale, and placement metadata.",
       "displayName": "Register Kotoba Component",
       "operations": [
         {
@@ -891,21 +972,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "componentName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ComponentName",
-          "required": true,
-          "typeClasses": []
-        },
-        "componentScale": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ComponentScale",
           "required": true,
           "typeClasses": []
         },
@@ -998,22 +1079,58 @@
             }
           }
         },
-        "isRegistered": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRegistered",
-          "required": false,
-          "typeClasses": []
-        },
-        "requiredCapabilities": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequiredCapabilities",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "placementTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlacementTier",
+          "required": false,
+          "typeClasses": []
+        },
+        "placementZone": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlacementZone",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scale": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Scale",
+          "required": true,
           "typeClasses": []
         },
         "sourcePath": {
@@ -1023,15 +1140,6 @@
           "description": "",
           "displayName": "SourcePath",
           "required": true,
-          "typeClasses": []
-        },
-        "triggerTopic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TriggerTopic",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1059,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hanrei-aozora under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HanreiIngestionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,20 +1278,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "ingestionRecords",
+          "apiName": "feedingRecords",
           "cardinality": "MANY",
-          "displayName": "ingestionRecords",
-          "linkTypeRid": "ri.HanreiIngestionRecord.ingestion-to-route.MeshRoute",
+          "displayName": "feedingRecords",
+          "linkTypeRid": "ri.HanreiIngestionRecord.ingestion-record-feeds-route.MeshRoute",
           "objectTypeApiName": "MeshRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "component",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "component",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaComponent.component-to-ingestion.HanreiIngestionRecord",
-          "objectTypeApiName": "KotobaComponent",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hanrei-aozora-ontology-to-repository-anchor.HanreiIngestionRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hanrei-aozora-ontology-to-canonical-parent.HanreiIngestionRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1199,7 +1308,7 @@
         "aliases": [],
         "apiName": "HanreiIngestionRecord",
         "datasources": [],
-        "description": "A single ingestion event for a case-law or literary text artifact entering the hanrei pipeline.",
+        "description": "A record of data ingested through the Hanrei pipeline, tracking source, validation state, and execution mode.",
         "displayName": "Hanrei Ingestion Record",
         "icon": {
           "color": "#2D72D2",
@@ -1209,12 +1318,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "corpusCategory": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CorpusCategory",
-            "rid": "ri.HanreiIngestionRecord.corpusCategory",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HanreiIngestionRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1281,48 +1390,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestionStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IngestionStatus",
-            "rid": "ri.HanreiIngestionRecord.ingestionStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ingestionTimestamp": {
+          "ingestedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IngestionTimestamp",
-            "rid": "ri.HanreiIngestionRecord.ingestionTimestamp",
+            "displayName": "IngestedAt",
+            "rid": "ri.HanreiIngestionRecord.ingestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.HanreiIngestionRecord.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceDocumentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceDocumentId",
-            "rid": "ri.HanreiIngestionRecord.sourceDocumentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HanreiIngestionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RecordCount",
+            "rid": "ri.HanreiIngestionRecord.recordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HanreiIngestionRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceTopic": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceTopic",
+            "rid": "ri.HanreiIngestionRecord.sourceTopic",
             "status": {
               "type": "active"
             },
@@ -1352,18 +1473,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WordCount",
-            "rid": "ri.HanreiIngestionRecord.wordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HanreiIngestionRecord",
@@ -1375,7 +1484,7 @@
     "KotobaComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1384,20 +1493,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "contract",
+          "apiName": "targetingRoutes",
           "cardinality": "ONE",
-          "displayName": "contract",
+          "displayName": "targetingRoutes",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RepositoryContract.contract-to-component.KotobaComponent",
-          "objectTypeApiName": "RepositoryContract",
+          "linkTypeRid": "ri.MeshRoute.mesh-route-targets-component.KotobaComponent",
+          "objectTypeApiName": "MeshRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ingestionRecords",
-          "cardinality": "MANY",
-          "displayName": "ingestionRecords",
-          "linkTypeRid": "ri.KotobaComponent.component-to-ingestion.HanreiIngestionRecord",
-          "objectTypeApiName": "HanreiIngestionRecord",
+          "apiName": "hostingDeployment",
+          "cardinality": "ONE",
+          "displayName": "hostingDeployment",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MurakumoDeployment.murakumo-deployment-hosts-component.KotobaComponent",
+          "objectTypeApiName": "MurakumoDeployment",
           "status": "ACTIVE"
         }
       ],
@@ -1405,7 +1515,7 @@
         "aliases": [],
         "apiName": "KotobaComponent",
         "datasources": [],
-        "description": "A Kotoba S-form component definition registered in the hanrei application manifest.",
+        "description": "A registered Kotoba S-form component with source, scale, trigger, and placement metadata.",
         "displayName": "Kotoba Component",
         "icon": {
           "color": "#2D72D2",
@@ -1415,24 +1525,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "componentName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentName",
-            "rid": "ri.KotobaComponent.componentName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "componentScale": {
+          "componentName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ComponentScale",
-            "rid": "ri.KotobaComponent.componentScale",
+            "displayName": "ComponentName",
+            "rid": "ri.KotobaComponent.componentName",
             "status": {
               "type": "active"
             },
@@ -1499,24 +1609,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRegistered": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRegistered",
-            "rid": "ri.KotobaComponent.isRegistered",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaComponent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredCapabilities": {
+          "placementTier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequiredCapabilities",
-            "rid": "ri.KotobaComponent.requiredCapabilities",
+            "displayName": "PlacementTier",
+            "rid": "ri.KotobaComponent.placementTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "placementZone": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlacementZone",
+            "rid": "ri.KotobaComponent.placementZone",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.KotobaComponent.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaComponent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scale": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Scale",
+            "rid": "ri.KotobaComponent.scale",
             "status": {
               "type": "active"
             },
@@ -1529,18 +1687,6 @@
             },
             "displayName": "SourcePath",
             "rid": "ri.KotobaComponent.sourcePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "triggerTopic": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TriggerTopic",
-            "rid": "ri.KotobaComponent.triggerTopic",
             "status": {
               "type": "active"
             },
@@ -1581,7 +1727,7 @@
     "MeshRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1590,20 +1736,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "route",
-          "cardinality": "ONE",
-          "displayName": "route",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HanreiIngestionRecord.ingestion-to-route.MeshRoute",
-          "objectTypeApiName": "HanreiIngestionRecord",
+          "apiName": "targetedRoutes",
+          "cardinality": "MANY",
+          "displayName": "targetedRoutes",
+          "linkTypeRid": "ri.MeshRoute.mesh-route-targets-component.KotobaComponent",
+          "objectTypeApiName": "KotobaComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "routes",
-          "cardinality": "MANY",
-          "displayName": "routes",
-          "linkTypeRid": "ri.MeshRoute.route-to-deployment.MurakumoDeployment",
-          "objectTypeApiName": "MurakumoDeployment",
+          "apiName": "fedRoute",
+          "cardinality": "ONE",
+          "displayName": "fedRoute",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HanreiIngestionRecord.ingestion-record-feeds-route.MeshRoute",
+          "objectTypeApiName": "HanreiIngestionRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1611,7 +1757,7 @@
         "aliases": [],
         "apiName": "MeshRoute",
         "datasources": [],
-        "description": "A routing definition within the hanrei mesh that directs KSE events to specific processing components.",
+        "description": "A routing definition within the Hanrei mesh, connecting KSE topics to component execution.",
         "displayName": "Mesh Route",
         "icon": {
           "color": "#2D72D2",
@@ -1621,6 +1767,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.MeshRoute.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1693,48 +1863,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "messageThroughput": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastModified",
-            "rid": "ri.MeshRoute.lastModified",
+            "displayName": "MessageThroughput",
+            "rid": "ri.MeshRoute.messageThroughput",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.MeshRoute.routeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshRoute.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scale": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Scale",
-            "rid": "ri.MeshRoute.scale",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceTopic": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceTopic",
-            "rid": "ri.MeshRoute.sourceTopic",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeTopic": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteTopic",
+            "rid": "ri.MeshRoute.routeTopic",
             "status": {
               "type": "active"
             },
@@ -1787,7 +1957,7 @@
     "MurakumoDeployment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1796,20 +1966,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "deployment",
-          "cardinality": "ONE",
-          "displayName": "deployment",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeshRoute.route-to-deployment.MurakumoDeployment",
-          "objectTypeApiName": "MeshRoute",
+          "apiName": "hostedComponents",
+          "cardinality": "MANY",
+          "displayName": "hostedComponents",
+          "linkTypeRid": "ri.MurakumoDeployment.murakumo-deployment-hosts-component.KotobaComponent",
+          "objectTypeApiName": "KotobaComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evaluations",
-          "cardinality": "MANY",
-          "displayName": "evaluations",
-          "linkTypeRid": "ri.MurakumoDeployment.deployment-to-evaluation.PilotEvaluation",
+          "apiName": "validatingEvaluation",
+          "cardinality": "ONE",
+          "displayName": "validatingEvaluation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PilotEvaluation.pilot-evaluation-validates-deployment.MurakumoDeployment",
           "objectTypeApiName": "PilotEvaluation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingContract",
+          "cardinality": "ONE",
+          "displayName": "governingContract",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RepositoryContract.repository-contract-governs-deployment.MurakumoDeployment",
+          "objectTypeApiName": "RepositoryContract",
           "status": "ACTIVE"
         }
       ],
@@ -1817,7 +1996,7 @@
         "aliases": [],
         "apiName": "MurakumoDeployment",
         "datasources": [],
-        "description": "A cloud deployment configuration for the hanrei system on the Murakumo infrastructure.",
+        "description": "A deployment unit provisioned via the Murakumo system for running Hanrei workloads.",
         "displayName": "Murakumo Deployment",
         "icon": {
           "color": "#2D72D2",
@@ -1827,6 +2006,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoDeployment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clusterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClusterId",
+            "rid": "ri.MurakumoDeployment.clusterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cpuLimit": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CpuLimit",
+            "rid": "ri.MurakumoDeployment.cpuLimit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1839,36 +2054,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentId": {
+          "deploymentName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeploymentId",
-            "rid": "ri.MurakumoDeployment.deploymentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deploymentStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeploymentStatus",
-            "rid": "ri.MurakumoDeployment.deploymentStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deploymentTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DeploymentTimestamp",
-            "rid": "ri.MurakumoDeployment.deploymentTimestamp",
+            "displayName": "DeploymentName",
+            "rid": "ri.MurakumoDeployment.deploymentName",
             "status": {
               "type": "active"
             },
@@ -1923,36 +2114,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeCount": {
+          "memoryLimit": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MemoryLimit",
+            "rid": "ri.MurakumoDeployment.memoryLimit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoDeployment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.MurakumoDeployment.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "replicaCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "NodeCount",
-            "rid": "ri.MurakumoDeployment.nodeCount",
+            "displayName": "ReplicaCount",
+            "rid": "ri.MurakumoDeployment.replicaCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetZone": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetZone",
-            "rid": "ri.MurakumoDeployment.targetZone",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Tier",
-            "rid": "ri.MurakumoDeployment.tier",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoDeployment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1993,7 +2208,7 @@
     "PilotEvaluation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2002,11 +2217,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "deployment",
-          "cardinality": "ONE",
-          "displayName": "deployment",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MurakumoDeployment.deployment-to-evaluation.PilotEvaluation",
+          "apiName": "validatedDeployments",
+          "cardinality": "MANY",
+          "displayName": "validatedDeployments",
+          "linkTypeRid": "ri.PilotEvaluation.pilot-evaluation-validates-deployment.MurakumoDeployment",
           "objectTypeApiName": "MurakumoDeployment",
           "status": "ACTIVE"
         }
@@ -2015,7 +2229,7 @@
         "aliases": [],
         "apiName": "PilotEvaluation",
         "datasources": [],
-        "description": "An evaluation run of the hanrei pilot system measuring performance and correctness.",
+        "description": "An evaluation record for a Hanrei pilot run, tracking approval status and metrics.",
         "displayName": "Pilot Evaluation",
         "icon": {
           "color": "#2D72D2",
@@ -2025,6 +2239,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.PilotEvaluation.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PilotEvaluation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2061,24 +2299,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evaluationId": {
+          "evaluationName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EvaluationId",
-            "rid": "ri.PilotEvaluation.evaluationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evaluationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EvaluationTimestamp",
-            "rid": "ri.PilotEvaluation.evaluationTimestamp",
+            "displayName": "EvaluationName",
+            "rid": "ri.PilotEvaluation.evaluationName",
             "status": {
               "type": "active"
             },
@@ -2121,36 +2347,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PassRate",
-            "rid": "ri.PilotEvaluation.passRate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "testSuiteName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TestSuiteName",
-            "rid": "ri.PilotEvaluation.testSuiteName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PilotEvaluation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalTests": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PilotEvaluation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "successRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SuccessRate",
+            "rid": "ri.PilotEvaluation.successRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalTests",
-            "rid": "ri.PilotEvaluation.totalTests",
+            "displayName": "TestCount",
+            "rid": "ri.PilotEvaluation.testCount",
             "status": {
               "type": "active"
             },
@@ -2191,7 +2429,7 @@
     "RepositoryContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2200,11 +2438,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "components",
+          "apiName": "governedDeployments",
           "cardinality": "MANY",
-          "displayName": "components",
-          "linkTypeRid": "ri.RepositoryContract.contract-to-component.KotobaComponent",
-          "objectTypeApiName": "KotobaComponent",
+          "displayName": "governedDeployments",
+          "linkTypeRid": "ri.RepositoryContract.repository-contract-governs-deployment.MurakumoDeployment",
+          "objectTypeApiName": "MurakumoDeployment",
           "status": "ACTIVE"
         }
       ],
@@ -2212,7 +2450,7 @@
         "aliases": [],
         "apiName": "RepositoryContract",
         "datasources": [],
-        "description": "A formal contract governing the structure, dependencies, and invariants of the hanrei repository.",
+        "description": "A governance contract binding repository-level invariants, dependency floors, and enforcement rules.",
         "displayName": "Repository Contract",
         "icon": {
           "color": "#2D72D2",
@@ -2222,48 +2460,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contractId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContractId",
-            "rid": "ri.RepositoryContract.contractId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RepositoryContract.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contractScope": {
+          "contractName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContractScope",
-            "rid": "ri.RepositoryContract.contractScope",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contractTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ContractTimestamp",
-            "rid": "ri.RepositoryContract.contractTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contractVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ContractVersion",
-            "rid": "ri.RepositoryContract.contractVersion",
+            "displayName": "ContractName",
+            "rid": "ri.RepositoryContract.contractName",
             "status": {
               "type": "active"
             },
@@ -2282,12 +2496,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dependencyCount": {
+          "dependencyFloor": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DependencyCount",
-            "rid": "ri.RepositoryContract.dependencyCount",
+            "displayName": "DependencyFloor",
+            "rid": "ri.RepositoryContract.dependencyFloor",
             "status": {
               "type": "active"
             },
@@ -2300,6 +2514,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.RepositoryContract.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnforcedAt",
+            "rid": "ri.RepositoryContract.enforcedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcementEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EnforcementEnabled",
+            "rid": "ri.RepositoryContract.enforcementEnabled",
             "status": {
               "type": "active"
             },
@@ -2342,12 +2580,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.RepositoryContract.isEnforced",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RepositoryContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RepositoryContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2377,6 +2627,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "violationCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ViolationCount",
+            "rid": "ri.RepositoryContract.violationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RepositoryContract",
@@ -2384,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hanreiAozoraOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hanreiAozoraOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hanrei-aozora-ontology-to-repository-anchor.HanreiIngestionRecord",
+          "objectTypeApiName": "HanreiIngestionRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hanreiAozoraOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hanreiAozoraOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hanrei-aozora-ontology-to-canonical-parent.HanreiIngestionRecord",
+          "objectTypeApiName": "HanreiIngestionRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHanreiAozora",
-    "description": "Ontology for the hanrei (判例) case-law distribution pipeline, covering ingestion, mesh routing, Murakumo cloud deployment, and pilot evaluation of the Aozora literary corpus analysis system.",
-    "displayName": "Hanrei Aozora Distribution Ontology",
+    "description": "Ontology for the Hanrei Aozora platform covering mesh routing, Murakumo deployments, Kotoba component governance, ingestion records, pilot evaluations, and repository contracts.",
+    "displayName": "Hanrei Aozora Domain Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hanrei-aozora-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

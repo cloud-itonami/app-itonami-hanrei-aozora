@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MeshRoute } from './MeshRoute.js';
-import type { KotobaComponent } from './KotobaComponent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +19,33 @@ import type {
 
 export namespace HanreiIngestionRecord {
   export type PropertyKeys =
-    | 'corpusCategory'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestionStatus'
-    | 'ingestionTimestamp'
-    | 'isVerified'
-    | 'sourceDocumentId'
+    | 'ingestedAt'
+    | 'ontologyVerificationState'
+    | 'recordCount'
+    | 'repositoryAnchorId'
+    | 'sourceTopic'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly component: $SingleLinkAccessor<KotobaComponent>;
-    readonly ingestionRecords: MeshRoute.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly feedingRecords: MeshRoute.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CorpusCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly corpusCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +79,33 @@ export namespace HanreiIngestionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IngestionStatus'
+     *   display name: 'IngestedAt'
      */
-    readonly ingestionStatus: $PropType['string'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ingestionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'RecordCount'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly recordCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceDocumentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceDocumentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceTopic'
+     */
+    readonly sourceTopic: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +118,6 @@ export namespace HanreiIngestionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCount'
-     */
-    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +148,7 @@ export interface HanreiIngestionRecord extends $ObjectTypeDefinition {
     strictProps: HanreiIngestionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HanreiIngestionRecord';
-    description: 'A single ingestion event for a case-law or literary text artifact entering the hanrei pipeline.';
+    description: 'A record of data ingested through the Hanrei pipeline, tracking source, validation state, and execution mode.';
     displayName: 'Hanrei Ingestion Record';
     icon: {
       type: 'blueprint';
@@ -155,14 +157,15 @@ export interface HanreiIngestionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      component: $ObjectMetadata.Link<KotobaComponent, false>;
-      ingestionRecords: $ObjectMetadata.Link<MeshRoute, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      feedingRecords: $ObjectMetadata.Link<MeshRoute, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +174,9 @@ export interface HanreiIngestionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CorpusCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      corpusCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +210,33 @@ export interface HanreiIngestionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestionStatus'
+       *   display name: 'IngestedAt'
        */
-      ingestionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      ingestionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'RecordCount'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceDocumentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceDocumentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceTopic'
+       */
+      sourceTopic: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +249,6 @@ export interface HanreiIngestionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCount'
-       */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.HanreiIngestionRecord';
     status: 'ACTIVE';

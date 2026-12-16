@@ -12,10 +12,12 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   HanreiIngestionRecord,
   KotobaComponent,
   MeshRoute,
   MurakumoDeployment,
+  SekaiShushuDomain,
   PilotEvaluation,
   RepositoryContract,
 } from './ontology/objects.js';

@@ -11,29 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace provisionMurakumoDeployment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    clusterId: {
+      displayName: 'ClusterId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    cpuLimit: {
+      displayName: 'CpuLimit';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deploymentId: {
-      displayName: 'DeploymentId';
+    deploymentName: {
+      displayName: 'DeploymentName';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    deploymentStatus: {
-      displayName: 'DeploymentStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    deploymentTimestamp: {
-      displayName: 'DeploymentTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,20 +65,32 @@ export namespace provisionMurakumoDeployment {
       nullable: false;
       type: 'string';
     };
-    nodeCount: {
-      displayName: 'NodeCount';
+    memoryLimit: {
+      displayName: 'MemoryLimit';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'double';
     };
-    targetZone: {
-      displayName: 'TargetZone';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    tier: {
-      displayName: 'Tier';
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    replicaCount: {
+      displayName: 'ReplicaCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,16 +110,18 @@ export namespace provisionMurakumoDeployment {
   };
 
   /**
-   * Initiates a new deployment of the hanrei system to the Murakumo cloud infrastructure.
+   * Provisions a new Murakumo deployment with specified cluster, replica count, and resource limits.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clusterId: ActionParam.PrimitiveType<'string'>;
+
+    readonly cpuLimit?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deploymentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly deploymentStatus?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly deploymentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly deploymentName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +131,15 @@ export namespace provisionMurakumoDeployment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly nodeCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly memoryLimit?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly targetZone: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly replicaCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace provisionMurakumoDeployment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a new deployment of the hanrei system to the Murakumo cloud infrastructure.
+     * Provisions a new Murakumo deployment with specified cluster, replica count, and resource limits.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionMurakumoDeployment.Params,
@@ -140,30 +164,33 @@ export namespace provisionMurakumoDeployment {
 }
 
 /**
- * Initiates a new deployment of the hanrei system to the Murakumo cloud infrastructure.
+ * Provisions a new Murakumo deployment with specified cluster, replica count, and resource limits.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} clusterId
+ * @param {ActionParam.PrimitiveType<"double">} [cpuLimit]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deploymentId
- * @param {ActionParam.PrimitiveType<"string">} [deploymentStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} deploymentTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} deploymentName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [nodeCount]
- * @param {ActionParam.PrimitiveType<"string">} targetZone
- * @param {ActionParam.PrimitiveType<"string">} [tier]
+ * @param {ActionParam.PrimitiveType<"double">} [memoryLimit]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} replicaCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface provisionMurakumoDeployment extends ActionDefinition<provisionMurakumoDeployment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionMurakumoDeployment';
-    description: 'Initiates a new deployment of the hanrei system to the Murakumo cloud infrastructure.';
+    description: 'Provisions a new Murakumo deployment with specified cluster, replica count, and resource limits.';
     displayName: 'Provision Murakumo Deployment';
     modifiedEntities: {
       MurakumoDeployment: {

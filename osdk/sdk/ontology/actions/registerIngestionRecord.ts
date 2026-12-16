@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIngestionRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    corpusCategory: {
-      displayName: 'CorpusCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,26 +47,32 @@ export namespace registerIngestionRecord {
       nullable: false;
       type: 'string';
     };
-    ingestionStatus: {
-      displayName: 'IngestionStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    ingestionTimestamp: {
-      displayName: 'IngestionTimestamp';
+    ingestedAt: {
+      displayName: 'IngestedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceDocumentId: {
-      displayName: 'SourceDocumentId';
+    recordCount: {
+      displayName: 'RecordCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceTopic: {
+      displayName: 'SourceTopic';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,19 +89,13 @@ export namespace registerIngestionRecord {
       nullable: false;
       type: 'string';
     };
-    wordCount: {
-      displayName: 'WordCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Creates a new ingestion record when a document enters the hanrei pipeline.
+   * Registers a new ingestion record with validation digest and execution mode metadata.
    */
   export interface Params {
-    readonly corpusCategory: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,25 +107,25 @@ export namespace registerIngestionRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestionStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly ingestionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly recordCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourceDocumentId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceTopic: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wordCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new ingestion record when a document enters the hanrei pipeline.
+     * Registers a new ingestion record with validation digest and execution mode metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIngestionRecord.Params,
@@ -140,30 +140,30 @@ export namespace registerIngestionRecord {
 }
 
 /**
- * Creates a new ingestion record when a document enters the hanrei pipeline.
+ * Registers a new ingestion record with validation digest and execution mode metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} corpusCategory
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [ingestionStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} ingestionTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} sourceDocumentId
+ * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} recordCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceTopic
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [wordCount]
  */
 export interface registerIngestionRecord extends ActionDefinition<registerIngestionRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIngestionRecord';
-    description: 'Creates a new ingestion record when a document enters the hanrei pipeline.';
+    description: 'Registers a new ingestion record with validation digest and execution mode metadata.';
     displayName: 'Register Ingestion Record';
     modifiedEntities: {
       HanreiIngestionRecord: {

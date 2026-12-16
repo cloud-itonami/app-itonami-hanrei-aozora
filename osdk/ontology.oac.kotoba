@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.hanreiaozora.ontology
+(ontology cloud.itonami.hanreiaozoraontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hanrei-aozora")
-  (:iri-base "https://itonami.cloud/ns/hanrei-aozora#")
+  (:iri-base "https://itonami.cloud/ns/hanrei-aozora-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :hanrei-aozora/HanreiIngestionRecord
+  (class :hanrei-aozora-ontology/HanreiIngestionRecord
     (:extends [:kotoba/Resource])
-    (:implements [:hanrei-aozora/DomainGovernedArtifact])
-    (:primary-key :hanrei-aozora/entityId)
-    (:required [:hanrei-aozora/entityId :hanrei-aozora/sourceDocumentId :hanrei-aozora/ingestionTimestamp :hanrei-aozora/corpusCategory :hanrei-aozora/ingestionStatus :hanrei-aozora/wordCount :hanrei-aozora/isVerified])
-    (:invariant "Every HanreiIngestionRecord must have a non-empty sourceDocumentId and a valid ingestionTimestamp before being marked as processed.")
-    (:meaning "Guards the integrity of ingested documents"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hanrei-aozora-ontology/entityId)
+    (:required [:hanrei-aozora-ontology/entityId :hanrei-aozora-ontology/sourceTopic :hanrei-aozora-ontology/ingestedAt :hanrei-aozora-ontology/recordCount])
+    (:invariant "A MeshRoute must reference exactly one KotobaComponent and must not be active while its target component is unregistered.")
+    (:meaning "governance"))
 
-  (class :hanrei-aozora/MeshRoute
+  (class :hanrei-aozora-ontology/KotobaComponent
     (:extends [:kotoba/Resource])
-    (:implements [:hanrei-aozora/DomainGovernedArtifact])
-    (:primary-key :hanrei-aozora/entityId)
-    (:required [:hanrei-aozora/entityId :hanrei-aozora/routeId :hanrei-aozora/sourceTopic :hanrei-aozora/targetComponent :hanrei-aozora/scale :hanrei-aozora/isActive :hanrei-aozora/lastModified])
-    (:invariant "No two active MeshRoutes may share the same sourceTopic and targetComponent pair simultaneously.")
-    (:meaning "Ensures mesh routing topology remains acyclic"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hanrei-aozora-ontology/entityId)
+    (:required [:hanrei-aozora-ontology/entityId :hanrei-aozora-ontology/componentName :hanrei-aozora-ontology/sourcePath :hanrei-aozora-ontology/scale :hanrei-aozora-ontology/placementZone :hanrei-aozora-ontology/placementTier :hanrei-aozora-ontology/registeredAt])
+    (:invariant "A MurakumoDeployment must satisfy the cpuLimit and memoryLimit floors declared in its governing RepositoryContract.")
+    (:meaning "constraint"))
 
-  (class :hanrei-aozora/MurakumoDeployment
+  (class :hanrei-aozora-ontology/MeshRoute
     (:extends [:kotoba/Resource])
-    (:implements [:hanrei-aozora/DomainGovernedArtifact])
-    (:primary-key :hanrei-aozora/entityId)
-    (:required [:hanrei-aozora/entityId :hanrei-aozora/deploymentId :hanrei-aozora/deploymentTimestamp :hanrei-aozora/targetZone :hanrei-aozora/tier :hanrei-aozora/deploymentStatus :hanrei-aozora/nodeCount])
-    (:invariant "A MurakumoDeployment targeting the edge zone must not contain nodes in the core zone.")
-    (:meaning "Enforces deployment zone boundaries"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hanrei-aozora-ontology/entityId)
+    (:required [:hanrei-aozora-ontology/entityId :hanrei-aozora-ontology/routeTopic :hanrei-aozora-ontology/targetComponent :hanrei-aozora-ontology/isActive :hanrei-aozora-ontology/activatedAt :hanrei-aozora-ontology/messageThroughput])
+    (:invariant "A HanreiIngestionRecord with executionMode VALIDATE_ONLY must not have egressPermitted set to true.")
+    (:meaning "admission"))
 
-  (class :hanrei-aozora/PilotEvaluation
+  (class :hanrei-aozora-ontology/MurakumoDeployment
     (:extends [:kotoba/Resource])
-    (:implements [:hanrei-aozora/DomainGovernedArtifact])
-    (:primary-key :hanrei-aozora/entityId)
-    (:required [:hanrei-aozora/entityId :hanrei-aozora/evaluationId :hanrei-aozora/evaluationTimestamp :hanrei-aozora/testSuiteName :hanrei-aozora/passRate :hanrei-aozora/totalTests :hanrei-aozora/isApproved])
-    (:invariant "A PilotEvaluation can only be approved when passRate equals 1.0 and totalTests is greater than zero.")
-    (:meaning "Controls production promotion eligibility"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hanrei-aozora-ontology/entityId)
+    (:required [:hanrei-aozora-ontology/entityId :hanrei-aozora-ontology/deploymentName :hanrei-aozora-ontology/clusterId :hanrei-aozora-ontology/replicaCount :hanrei-aozora-ontology/provisionedAt :hanrei-aozora-ontology/cpuLimit :hanrei-aozora-ontology/memoryLimit])
+    (:invariant "A PilotEvaluation can only be approved when successRate is at least 0.95 and testCount is greater than zero.")
+    (:meaning "quality-gate"))
 
-  (class :hanrei-aozora/RepositoryContract
+  (class :hanrei-aozora-ontology/PilotEvaluation
     (:extends [:kotoba/Resource])
-    (:implements [:hanrei-aozora/DomainGovernedArtifact])
-    (:primary-key :hanrei-aozora/entityId)
-    (:required [:hanrei-aozora/entityId :hanrei-aozora/contractId :hanrei-aozora/contractTimestamp :hanrei-aozora/contractVersion :hanrei-aozora/dependencyCount :hanrei-aozora/isEnforced :hanrei-aozora/contractScope])
-    (:invariant "A new RepositoryContract version must be strictly greater than the previous version for the same contractId.")
-    (:meaning "Prevents regression in repository contracts"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hanrei-aozora-ontology/entityId)
+    (:required [:hanrei-aozora-ontology/entityId :hanrei-aozora-ontology/evaluationName :hanrei-aozora-ontology/isApproved :hanrei-aozora-ontology/approvedAt :hanrei-aozora-ontology/successRate :hanrei-aozora-ontology/testCount])
+    (:invariant "A KotobaComponent placementZone must be one of the declared zones in the repository contract and must not conflict with the deployment tier.")
+    (:meaning "topology"))
 
-  (class :hanrei-aozora/KotobaComponent
+  (class :hanrei-aozora-ontology/RepositoryContract
     (:extends [:kotoba/Resource])
-    (:implements [:hanrei-aozora/DomainGovernedArtifact])
-    (:primary-key :hanrei-aozora/entityId)
-    (:required [:hanrei-aozora/entityId :hanrei-aozora/componentName :hanrei-aozora/sourcePath :hanrei-aozora/componentScale :hanrei-aozora/triggerTopic :hanrei-aozora/requiredCapabilities :hanrei-aozora/isRegistered])
-    (:invariant "No two KotobaComponents may share the same componentName within a single application manifest.")
-    (:meaning "Prevents duplicate component registration"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hanrei-aozora-ontology/entityId)
+    (:required [:hanrei-aozora-ontology/entityId :hanrei-aozora-ontology/contractName :hanrei-aozora-ontology/enforcementEnabled :hanrei-aozora-ontology/enforcedAt :hanrei-aozora-ontology/violationCount :hanrei-aozora-ontology/dependencyFloor])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance contract binding repository-level invariants, dependency floors, and enforcement rules."))
 
-  (relation :hanrei-aozora/ingestionToRoute
-    (:from :hanrei-aozora/HanreiIngestionRecord)
-    (:to :hanrei-aozora/MeshRoute)
-    (:foreign-key :hanrei-aozora/entityId))
+  (relation :hanrei-aozora-ontology/meshRouteTargetsComponent
+    (:from :hanrei-aozora-ontology/MeshRoute)
+    (:to :hanrei-aozora-ontology/KotobaComponent)
+    (:foreign-key :hanrei-aozora-ontology/entityId))
 
-  (relation :hanrei-aozora/routeToDeployment
-    (:from :hanrei-aozora/MeshRoute)
-    (:to :hanrei-aozora/MurakumoDeployment)
-    (:foreign-key :hanrei-aozora/entityId))
+  (relation :hanrei-aozora-ontology/murakumoDeploymentHostsComponent
+    (:from :hanrei-aozora-ontology/MurakumoDeployment)
+    (:to :hanrei-aozora-ontology/KotobaComponent)
+    (:foreign-key :hanrei-aozora-ontology/entityId))
 
-  (relation :hanrei-aozora/deploymentToEvaluation
-    (:from :hanrei-aozora/MurakumoDeployment)
-    (:to :hanrei-aozora/PilotEvaluation)
-    (:foreign-key :hanrei-aozora/entityId))
+  (relation :hanrei-aozora-ontology/pilotEvaluationValidatesDeployment
+    (:from :hanrei-aozora-ontology/PilotEvaluation)
+    (:to :hanrei-aozora-ontology/MurakumoDeployment)
+    (:foreign-key :hanrei-aozora-ontology/entityId))
 
-  (relation :hanrei-aozora/contractToComponent
-    (:from :hanrei-aozora/RepositoryContract)
-    (:to :hanrei-aozora/KotobaComponent)
-    (:foreign-key :hanrei-aozora/entityId))
+  (relation :hanrei-aozora-ontology/repositoryContractGovernsDeployment
+    (:from :hanrei-aozora-ontology/RepositoryContract)
+    (:to :hanrei-aozora-ontology/MurakumoDeployment)
+    (:foreign-key :hanrei-aozora-ontology/entityId))
 
-  (relation :hanrei-aozora/componentToIngestion
-    (:from :hanrei-aozora/KotobaComponent)
-    (:to :hanrei-aozora/HanreiIngestionRecord)
-    (:foreign-key :hanrei-aozora/entityId))
+  (relation :hanrei-aozora-ontology/ingestionRecordFeedsRoute
+    (:from :hanrei-aozora-ontology/HanreiIngestionRecord)
+    (:to :hanrei-aozora-ontology/MeshRoute)
+    (:foreign-key :hanrei-aozora-ontology/entityId))
 
-  (action :hanrei-aozora/register-ingestion-record
-    (:target :hanrei-aozora/HanreiIngestionRecord)
+  (cross-relation :hanrei-aozora-ontology/hanreiAozoraOntologyToRepositoryAnchor
+    (:from :hanrei-aozora-ontology/HanreiIngestionRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hanrei-aozora-ontology/repositoryAnchorId))
+
+  (cross-relation :hanrei-aozora-ontology/hanreiAozoraOntologyToCanonicalParent
+    (:from :hanrei-aozora-ontology/HanreiIngestionRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hanrei-aozora-ontology/canonicalTargetId))
+
+  (action :hanrei-aozora-ontology/activate-mesh-route
+    (:target :hanrei-aozora-ontology/MeshRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new ingestion record when a document enters the hanrei pipeline."))
+    (:meaning "Activates a mesh route, binding the KSE topic to the target Kotoba component and enabling message flow."))
 
-  (action :hanrei-aozora/activate-mesh-route
-    (:target :hanrei-aozora/MeshRoute)
+  (action :hanrei-aozora-ontology/approve-pilot-evaluation
+    (:target :hanrei-aozora-ontology/PilotEvaluation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a mesh route to active status, enabling KSE event routing to the target component."))
+    (:meaning "Approves a pilot evaluation record, marking it as validated for production promotion."))
 
-  (action :hanrei-aozora/provision-murakumo-deployment
-    (:target :hanrei-aozora/MurakumoDeployment)
+  (action :hanrei-aozora-ontology/enforce-repository-contract
+    (:target :hanrei-aozora-ontology/RepositoryContract)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a new deployment of the hanrei system to the Murakumo cloud infrastructure."))
+    (:meaning "Applies contract enforcement rules against all governed deployments, checking dependency floors and invariants."))
 
-  (action :hanrei-aozora/approve-pilot-evaluation
-    (:target :hanrei-aozora/PilotEvaluation)
+  (action :hanrei-aozora-ontology/provision-murakumo-deployment
+    (:target :hanrei-aozora-ontology/MurakumoDeployment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a pilot evaluation as approved for promotion to production."))
+    (:meaning "Provisions a new Murakumo deployment with specified cluster, replica count, and resource limits."))
 
-  (action :hanrei-aozora/enforce-repository-contract
-    (:target :hanrei-aozora/RepositoryContract)
+  (action :hanrei-aozora-ontology/register-ingestion-record
+    (:target :hanrei-aozora-ontology/HanreiIngestionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Toggles enforcement of the repository contract in the CI pipeline."))
+    (:meaning "Registers a new ingestion record with validation digest and execution mode metadata."))
 
-  (action :hanrei-aozora/register-kotoba-component
-    (:target :hanrei-aozora/KotobaComponent)
+  (action :hanrei-aozora-ontology/register-kotoba-component
+    (:target :hanrei-aozora-ontology/KotobaComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new Kotoba S-form component in the hanrei application manifest."))
+    (:meaning "Registers a new Kotoba S-form component with source path, scale, and placement metadata."))
 
 )
