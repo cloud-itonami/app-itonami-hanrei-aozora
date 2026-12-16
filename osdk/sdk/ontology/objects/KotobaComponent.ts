@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepositoryContract } from './RepositoryContract.js';
-import type { HanreiIngestionRecord } from './HanreiIngestionRecord.js';
+import type { MeshRoute } from './MeshRoute.js';
+import type { MurakumoDeployment } from './MurakumoDeployment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +18,41 @@ import type {
 
 export namespace KotobaComponent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'componentName'
-    | 'componentScale'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRegistered'
-    | 'requiredCapabilities'
+    | 'ontologyVerificationState'
+    | 'placementTier'
+    | 'placementZone'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'scale'
     | 'sourcePath'
-    | 'triggerTopic'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contract: $SingleLinkAccessor<RepositoryContract>;
-    readonly ingestionRecords: HanreiIngestionRecord.ObjectSet;
+    readonly hostingDeployment: $SingleLinkAccessor<MurakumoDeployment>;
+    readonly targetingRoutes: $SingleLinkAccessor<MeshRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentScale'
+     *   display name: 'ComponentName'
      */
-    readonly componentScale: $PropType['integer'] | undefined;
+    readonly componentName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +86,45 @@ export namespace KotobaComponent {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRegistered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredCapabilities'
+     *   display name: 'PlacementTier'
      */
-    readonly requiredCapabilities: $PropType['string'] | undefined;
+    readonly placementTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlacementZone'
+     */
+    readonly placementZone: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Scale'
+     */
+    readonly scale: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourcePath'
      */
     readonly sourcePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TriggerTopic'
-     */
-    readonly triggerTopic: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
     strictProps: KotobaComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaComponent';
-    description: 'A Kotoba S-form component definition registered in the hanrei application manifest.';
+    description: 'A registered Kotoba S-form component with source, scale, trigger, and placement metadata.';
     displayName: 'Kotoba Component';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contract: $ObjectMetadata.Link<RepositoryContract, false>;
-      ingestionRecords: $ObjectMetadata.Link<HanreiIngestionRecord, true>;
+      hostingDeployment: $ObjectMetadata.Link<MurakumoDeployment, false>;
+      targetingRoutes: $ObjectMetadata.Link<MeshRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +192,15 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentName'
+       *   display name: 'CanonicalTargetId'
        */
-      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentScale'
+       *   display name: 'ComponentName'
        */
-      componentScale: $PropertyDef<'integer', 'nullable', 'single'>;
+      componentName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +234,45 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
+       *   display name: 'OntologyVerificationState'
        */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredCapabilities'
+       *   display name: 'PlacementTier'
        */
-      requiredCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      placementTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlacementZone'
+       */
+      placementZone: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Scale'
+       */
+      scale: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourcePath'
        */
       sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TriggerTopic'
-       */
-      triggerTopic: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

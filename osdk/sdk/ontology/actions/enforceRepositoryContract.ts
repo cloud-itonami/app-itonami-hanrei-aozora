@@ -11,26 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enforceRepositoryContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contractId: {
-      displayName: 'ContractId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    contractScope: {
-      displayName: 'ContractScope';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    contractTimestamp: {
-      displayName: 'ContractTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    contractVersion: {
-      displayName: 'ContractVersion';
+    contractName: {
+      displayName: 'ContractName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,14 +29,26 @@ export namespace enforceRepositoryContract {
       nullable: false;
       type: 'timestamp';
     };
-    dependencyCount: {
-      displayName: 'DependencyCount';
+    dependencyFloor: {
+      displayName: 'DependencyFloor';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    enforcedAt: {
+      displayName: 'EnforcedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    enforcementEnabled: {
+      displayName: 'EnforcementEnabled';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
@@ -71,11 +71,17 @@ export namespace enforceRepositoryContract {
       nullable: false;
       type: 'string';
     };
-    isEnforced: {
-      displayName: 'IsEnforced';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,25 +95,31 @@ export namespace enforceRepositoryContract {
       nullable: false;
       type: 'string';
     };
+    violationCount: {
+      displayName: 'ViolationCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
   };
 
   /**
-   * Toggles enforcement of the repository contract in the CI pipeline.
+   * Applies contract enforcement rules against all governed deployments, checking dependency floors and invariants.
    */
   export interface Params {
-    readonly contractId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly contractScope?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly contractTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly contractVersion: ActionParam.PrimitiveType<'string'>;
+    readonly contractName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dependencyCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly dependencyFloor?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enforcedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly enforcementEnabled: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -115,17 +127,21 @@ export namespace enforceRepositoryContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly violationCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Toggles enforcement of the repository contract in the CI pipeline.
+     * Applies contract enforcement rules against all governed deployments, checking dependency floors and invariants.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enforceRepositoryContract.Params,
@@ -140,30 +156,32 @@ export namespace enforceRepositoryContract {
 }
 
 /**
- * Toggles enforcement of the repository contract in the CI pipeline.
+ * Applies contract enforcement rules against all governed deployments, checking dependency floors and invariants.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contractId
- * @param {ActionParam.PrimitiveType<"string">} [contractScope]
- * @param {ActionParam.PrimitiveType<"timestamp">} contractTimestamp
- * @param {ActionParam.PrimitiveType<"string">} contractVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contractName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [dependencyCount]
+ * @param {ActionParam.PrimitiveType<"string">} [dependencyFloor]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} enforcedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} enforcementEnabled
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [violationCount]
  */
 export interface enforceRepositoryContract extends ActionDefinition<enforceRepositoryContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enforceRepositoryContract';
-    description: 'Toggles enforcement of the repository contract in the CI pipeline.';
+    description: 'Applies contract enforcement rules against all governed deployments, checking dependency floors and invariants.';
     displayName: 'Enforce Repository Contract';
     modifiedEntities: {
       RepositoryContract: {

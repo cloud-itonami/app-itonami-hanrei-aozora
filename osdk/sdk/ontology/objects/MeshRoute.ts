@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KotobaComponent } from './KotobaComponent.js';
 import type { HanreiIngestionRecord } from './HanreiIngestionRecord.js';
-import type { MurakumoDeployment } from './MurakumoDeployment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,40 @@ import type {
 
 export namespace MeshRoute {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModified'
-    | 'routeId'
-    | 'scale'
-    | 'sourceTopic'
+    | 'messageThroughput'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeTopic'
     | 'targetComponent'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly route: $SingleLinkAccessor<HanreiIngestionRecord>;
-    readonly routes: MurakumoDeployment.ObjectSet;
+    readonly fedRoute: $SingleLinkAccessor<HanreiIngestionRecord>;
+    readonly targetedRoutes: KotobaComponent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +91,27 @@ export namespace MeshRoute {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'MessageThroughput'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly messageThroughput: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly routeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Scale'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scale: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceTopic'
+     *   display name: 'RouteTopic'
      */
-    readonly sourceTopic: $PropType['string'] | undefined;
+    readonly routeTopic: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface MeshRoute extends $ObjectTypeDefinition {
     strictProps: MeshRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshRoute';
-    description: 'A routing definition within the hanrei mesh that directs KSE events to specific processing components.';
+    description: 'A routing definition within the Hanrei mesh, connecting KSE topics to component execution.';
     displayName: 'Mesh Route';
     icon: {
       type: 'blueprint';
@@ -155,19 +169,31 @@ export interface MeshRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      route: $ObjectMetadata.Link<HanreiIngestionRecord, false>;
-      routes: $ObjectMetadata.Link<MurakumoDeployment, true>;
+      fedRoute: $ObjectMetadata.Link<HanreiIngestionRecord, false>;
+      targetedRoutes: $ObjectMetadata.Link<KotobaComponent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +233,27 @@ export interface MeshRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'MessageThroughput'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      messageThroughput: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'OntologyVerificationState'
        */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Scale'
+       *   display name: 'RepositoryAnchorId'
        */
-      scale: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceTopic'
+       *   display name: 'RouteTopic'
        */
-      sourceTopic: $PropertyDef<'string', 'nullable', 'single'>;
+      routeTopic: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

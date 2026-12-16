@@ -17,25 +17,39 @@ import type {
 
 export namespace PilotEvaluation {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evaluationId'
-    | 'evaluationTimestamp'
+    | 'evaluationName'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'passRate'
-    | 'testSuiteName'
-    | 'totalTests'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'successRate'
+    | 'testCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deployment: $SingleLinkAccessor<MurakumoDeployment>;
+    readonly validatedDeployments: MurakumoDeployment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +71,9 @@ export namespace PilotEvaluation {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluationId'
+     *   display name: 'EvaluationName'
      */
-    readonly evaluationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvaluationTimestamp'
-     */
-    readonly evaluationTimestamp: $PropType['timestamp'] | undefined;
+    readonly evaluationName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +95,27 @@ export namespace PilotEvaluation {
     /**
      *   property status: active
      *
-     *   display name: 'PassRate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passRate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestSuiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testSuiteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalTests'
+     *   display name: 'SuccessRate'
      */
-    readonly totalTests: $PropType['integer'] | undefined;
+    readonly successRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestCount'
+     */
+    readonly testCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface PilotEvaluation extends $ObjectTypeDefinition {
     strictProps: PilotEvaluation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PilotEvaluation';
-    description: 'An evaluation run of the hanrei pilot system measuring performance and correctness.';
+    description: 'An evaluation record for a Hanrei pilot run, tracking approval status and metrics.';
     displayName: 'Pilot Evaluation';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface PilotEvaluation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployment: $ObjectMetadata.Link<MurakumoDeployment, false>;
+      validatedDeployments: $ObjectMetadata.Link<MurakumoDeployment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +212,9 @@ export interface PilotEvaluation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluationId'
+       *   display name: 'EvaluationName'
        */
-      evaluationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvaluationTimestamp'
-       */
-      evaluationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      evaluationName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +236,27 @@ export interface PilotEvaluation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassRate'
+       *   display name: 'OntologyVerificationState'
        */
-      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestSuiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      testSuiteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalTests'
+       *   display name: 'SuccessRate'
        */
-      totalTests: $PropertyDef<'integer', 'nullable', 'single'>;
+      successRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestCount'
+       */
+      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
